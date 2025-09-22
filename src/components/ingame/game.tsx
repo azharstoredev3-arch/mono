@@ -1688,7 +1688,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                     {prop.players.filter((v) => v.id === (prop.tradeObj as GameTrading).turnPlayer.id)[0].username}
                                                 </h2>
                                             </h5>
-                                            <table>
+                                            <table><tbody>
                                                 <tr>
                                                     <td>Balance</td>
                                                     <td>{prop.tradeObj.turnPlayer.balance} M</td>
@@ -1744,7 +1744,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                 ) : (
                                                     <></>
                                                 )}
-                                            </table>
+                                            </tbody></table>
                                         </div>
                                         <div className="player">
                                             <h5>
@@ -1753,7 +1753,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                     {prop.players.filter((v) => v.id === (prop.tradeObj as GameTrading).againstPlayer.id)[0].username}
                                                 </h2>
                                             </h5>
-                                            <table>
+                                            <table><tbody>
                                                 <tr>
                                                     <td>Balance</td>
                                                     <td>{prop.tradeObj.againstPlayer.balance} M</td>
@@ -1811,7 +1811,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                 ) : (
                                                     <></>
                                                 )}
-                                            </table>
+                                            </tbody></table>
                                         </div>
                                     </div>
                                     <div className="flexchild"></div>
