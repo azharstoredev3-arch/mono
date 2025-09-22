@@ -30,7 +30,12 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
     const [current, SetCurrentPlayer] = useState<Player | undefined>();
     const [settings, SetSettings] = useState<MonopolySettings>();
     useEffect(() => {
-        SetSettings((JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string)) as MonopolyCookie).settings);
+        try {
+            const raw = CookieManager.get("monopolySettings");
+            if (!raw) return;
+            const parsed = JSON.parse(raw) as MonopolyCookie;
+            SetSettings(parsed.settings);
+        } catch {}
     }, [document.cookie]);
 
     useImperativeHandle(ref, () => ({
