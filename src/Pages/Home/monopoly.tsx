@@ -40,8 +40,12 @@ function App({ socket, name, server }: { socket: Socket; name: string; server: S
 
     useEffect(() => {
         const settings_interval = setInterval(() => {
-            const parsedCookie = JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string))["monopolySettings"];
-            SetSettings(parsedCookie);
+            try {
+                const raw = CookieManager.get("monopolySettings");
+                if (!raw) return;
+                const parsed = JSON.parse(raw) as any;
+                if (parsed && parsed.settings) SetSettings(parsed.settings);
+            } catch {}
         }, 1000);
         return () => {
             clearInterval(settings_interval);
@@ -78,7 +82,12 @@ function App({ socket, name, server }: { socket: Socket; name: string; server: S
         let settings: MonopolySettings | undefined = undefined;
 
         const settings_interval = setInterval(() => {
-            settings = JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string))["monopolySettings"];
+            try {
+                const raw = CookieManager.get("monopolySettings");
+                if (!raw) return;
+                const parsed = JSON.parse(raw) as any;
+                settings = parsed.settings as MonopolySettings | undefined;
+            } catch {}
         }, 1000);
 
         function mouseMove(e: MouseEvent) {
@@ -1576,7 +1585,7 @@ which is ${payment_ammount}
                     <div className="modes">
                         <main>
                             <h3>{selectedMode.Name}</h3>
-                            <table>
+                            <table><tbody>
                                 <tr>
                                     <td> Winning State:</td> <td>{selectedMode.WinningMode.toUpperCase()}</td>
                                 </tr>
@@ -1604,7 +1613,7 @@ which is ${payment_ammount}
                                             : JSON.stringify(selectedMode.turnTimer) + " Sec"}
                                     </td>
                                 </tr>
-                            </table>
+                            </tbody></table>
                         </main>
                         <div className="selecting-mde">
                             {MonopolyModes.map((v, k) => {

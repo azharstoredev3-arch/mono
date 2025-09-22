@@ -1,6 +1,6 @@
-import RailIcon from "../../../public/rails.png";
-import ElectricityIcon from "../../../public/elects.png";
-import WaterIcon from "../../../public/water.png";
+const RailIcon = "/rails.png";
+const ElectricityIcon = "/elects.png";
+const WaterIcon = "/water.png";
 
 export interface StreetDisplayInfo {
     title: string;

@@ -1,11 +1,11 @@
 import { useState, forwardRef, useImperativeHandle, useEffect } from "react";
 import { Socket } from "../../assets/sockets.ts";
 import { Player } from "../../assets/player.ts";
-import DiceIcon from "../../../public/roll.png";
+const DiceIcon = "/roll.png";
 import { translateGroup } from "./streetCard.tsx";
 import monopolyJSON from "../../assets/monopoly.json";
-import HouseIcon from "../../../public/h.png";
-import HotelIcon from "../../../public/ho.png";
+const HouseIcon = "/h.png";
+const HotelIcon = "/ho.png";
 import { MonopolyCookie, MonopolySettings } from "../../assets/types.ts";
 // @ts-ignore
 import { CookieManager } from "../../assets/cookieManager.ts";
@@ -30,7 +30,12 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
     const [current, SetCurrentPlayer] = useState<Player | undefined>();
     const [settings, SetSettings] = useState<MonopolySettings>();
     useEffect(() => {
-        SetSettings((JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string)) as MonopolyCookie).settings);
+        try {
+            const raw = CookieManager.get("monopolySettings");
+            if (!raw) return;
+            const parsed = JSON.parse(raw) as MonopolyCookie;
+            SetSettings(parsed.settings);
+        } catch {}
     }, [document.cookie]);
 
     useImperativeHandle(ref, () => ({
@@ -66,7 +71,7 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
                 </h3>
                 {current !== undefined ? (
                     <>
-                        <table>
+                        <table><tbody>
                             <tr>
                                 <td>balance</td>
                                 <td>{current.balance}</td>
@@ -97,14 +102,14 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
                                 <td>is in jail</td>
                                 <td>{current.isInJail.toString()}</td>
                             </tr>
-                        </table>
+                        </tbody></table>
                         {current.properties.length === 0 ? (
                             <p></p>
                         ) : (
                             <>
                                 {current.properties.map((v, i) => (
                                     <div
-                                        key={i}
+                                        key={v.posistion ?? i}
                                         onClick={() => {
                                             SetCurrentPlayer(undefined);
                                             props.clickedOnPlayer(v.posistion);
@@ -140,43 +145,39 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
                 ) : (
                     <div className="playersInfos">
                         {props.players.map((v, i) => (
-                            <>
-                                <div
-                                    key={`playersInfos[${i}]`}
-                                    className="playerInfo"
-                                    style={
-                                        settings !== undefined && settings.accessibility[4] === true
-                                            ? {
-                                                  backgroundColor: v.color,
-                                              }
-                                            : {}
-                                    }
-                                    onClick={() => {
-                                        const element = document.querySelector(`div.player[player-id="${v.id}"]`) as HTMLDivElement;
-                                        element.style.animation = "spin2 1s cubic-bezier(.21, 1.57, .55, 1) infinite";
-                                        setTimeout(() => {
-                                            element.style.animation = "";
-                                        }, 1 * 1000);
-                                    }}
-                                    onDoubleClick={() => {
-                                        SetCurrentPlayer(v);
-                                    }}
-                                >
-                                    <p key={60}>
-                                        {settings?.accessibility[2] ? `[${v.id}]` : ""} {v.username}
-                                    </p>
-                                    {v.id === props.currentTurn ? <img src={DiceIcon.replace("public/", "")} /> : <></>}
-                                    {v.getoutCards > 0 ? (
-                                        <p key={61} className="orange">
-                                            {v.getoutCards}
-                                        </p>
-                                    ) : (
-                                        <></>
-                                    )}
-                                    <p key={62}>{v.balance}</p>
-                                    <p key={63}>{v.properties.length}</p>
-                                </div>
-                            </>
+                            <div
+                                key={v.id ?? i}
+                                className="playerInfo"
+                                style={
+                                    settings !== undefined && settings.accessibility[4] === true
+                                        ? {
+                                              backgroundColor: v.color,
+                                          }
+                                        : {}
+                                }
+                                onClick={() => {
+                                    const element = document.querySelector(`div.player[player-id="${v.id}"]`) as HTMLDivElement;
+                                    element.style.animation = "spin2 1s cubic-bezier(.21, 1.57, .55, 1) infinite";
+                                    setTimeout(() => {
+                                        element.style.animation = "";
+                                    }, 1 * 1000);
+                                }}
+                                onDoubleClick={() => {
+                                    SetCurrentPlayer(v);
+                                }}
+                            >
+                                <p>
+                                    {settings?.accessibility[2] ? `[${v.id}]` : ""} {v.username}
+                                </p>
+                                {v.id === props.currentTurn ? <img src={DiceIcon.replace("public/", "")} /> : <></>}
+                                {v.getoutCards > 0 ? (
+                                    <p className="orange">{v.getoutCards}</p>
+                                ) : (
+                                    <></>
+                                )}
+                                <p>{v.balance}</p>
+                                <p>{v.properties.length}</p>
+                            </div>
                         ))}
                     </div>
                 )}

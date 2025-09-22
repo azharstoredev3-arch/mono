@@ -222,12 +222,12 @@ export default function LoginScreen(props: {
                         </button>
                     </div>
                     <h2>User Statistics</h2>
-                    <table>
+                    <table><tbody>
                         <tr>
                             <td>score</td>
                             <td>{props.currentUser.score}</td>
                         </tr>
-                    </table>
+                    </tbody></table>
                 </>
             )}
         </>

@@ -17,15 +17,24 @@ export function io(uri: string): Promise<Socket> {
 	return new Promise((resolve, reject) => {
 		const peer = new Peer(peerOptions);
 
+		// Safety timeout if Peer never opens
+		const peerOpenTimeout = setTimeout(() => {
+			reject("failed to initialize peer connection");
+			try { peer.destroy(); } catch {}
+		}, 8000);
+
 		// Listen for the 'open' event, which indicates that the Peer connection is open.
 		peer.on("open", (id) => {
+			clearTimeout(peerOpenTimeout);
 			// Once the Peer connection is open, create a data connection.
 			const dataConnection = peer.connect(uri, { reliable: true });
 
-			setTimeout(() => {
+			const connTimeout = setTimeout(() => {
 				reject("the server took too long to respond");
-			}, 5000);
+				try { peer.destroy(); } catch {}
+			}, 8000);
 			dataConnection.on("open", () => {
+				clearTimeout(connTimeout);
 				// Create a new Socket instance with the data connection.
 				const sock = new Socket(dataConnection);
 				sock.id = id;
@@ -33,11 +42,13 @@ export function io(uri: string): Promise<Socket> {
 				resolve(sock);
 			});
 			dataConnection.on("error", (r) => {
+				clearTimeout(connTimeout);
 				reject(r.message);
 			});
 		});
 
 		peer.on("error", (error) => {
+			clearTimeout(peerOpenTimeout);
 			reject(error);
 		});
 	});

@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
-import RollIcon from "../../../public/roll.png";
-import HouseIcon from "../../../public/h.png";
-import HotelIcon from "../../../public/ho.png";
+const RollIcon = "/roll.png";
+const HouseIcon = "/h.png";
+const HotelIcon = "/ho.png";
 import { Player } from "./../../assets/player.ts";
 import { Socket } from "../../assets/sockets.ts";
 import StreetCard, { StreetDisplayInfo, UtilitiesDisplayInfo, RailroadDisplayInfo, translateGroup } from "./streetCard.tsx";
@@ -70,7 +70,12 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
     const [timer, SetTimer] = useState<number>(0);
     useEffect(() => {
         const settings_interval = setInterval(() => {
-            SetSettings((JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string)) as MonopolyCookie).settings);
+            try {
+                const raw = CookieManager.get("monopolySettings");
+                if (!raw) return;
+                const parsed = JSON.parse(raw) as MonopolyCookie;
+                SetSettings(parsed.settings);
+            } catch {}
         }, 200);
 
         return () => {
@@ -139,8 +144,15 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
         });
     }
     function swipeSound() {
-        const _settings = (JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string)) as MonopolyCookie).settings;
         let audio = new Audio("./card.mp3");
+        try {
+            const raw = CookieManager.get("monopolySettings");
+            if (raw) {
+                const parsed = JSON.parse(raw) as MonopolyCookie;
+                const _settings = parsed.settings;
+                audio.volume = ((_settings?.audio?.[1] ?? 100) / 100) * ((_settings?.audio?.[0] ?? 100) / 100);
+            }
+        } catch {}
         audio.volume = ((_settings?.audio[1] ?? 100) / 100) * ((_settings?.audio[0] ?? 100) / 100);
         audio.loop = false;
         audio.play();
@@ -176,7 +188,14 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                     function clickSound() {
                         const _settings = (JSON.parse(decodeURIComponent(CookieManager.get("monopolySettings") as string)) as MonopolyCookie).settings;
                         let audio = new Audio("./click.mp3");
-                        audio.volume = ((_settings?.audio[1] ?? 100) / 100) * ((_settings?.audio[0] ?? 100) / 100);
+                        try {
+                            const raw = CookieManager.get("monopolySettings");
+                            if (raw) {
+                                const parsed = JSON.parse(raw) as MonopolyCookie;
+                                const _settings = parsed.settings;
+                                audio.volume = ((_settings?.audio?.[1] ?? 100) / 100) * ((_settings?.audio?.[0] ?? 100) / 100);
+                            }
+                        } catch {}
                         audio.loop = false;
                         audio.play();
                     }
@@ -1688,7 +1707,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                     {prop.players.filter((v) => v.id === (prop.tradeObj as GameTrading).turnPlayer.id)[0].username}
                                                 </h2>
                                             </h5>
-                                            <table>
+                                            <table><tbody>
                                                 <tr>
                                                     <td>Balance</td>
                                                     <td>{prop.tradeObj.turnPlayer.balance} M</td>
@@ -1744,7 +1763,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                 ) : (
                                                     <></>
                                                 )}
-                                            </table>
+                                            </tbody></table>
                                         </div>
                                         <div className="player">
                                             <h5>
@@ -1753,7 +1772,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                     {prop.players.filter((v) => v.id === (prop.tradeObj as GameTrading).againstPlayer.id)[0].username}
                                                 </h2>
                                             </h5>
-                                            <table>
+                                            <table><tbody>
                                                 <tr>
                                                     <td>Balance</td>
                                                     <td>{prop.tradeObj.againstPlayer.balance} M</td>
@@ -1811,7 +1830,7 @@ const MonopolyGame = forwardRef<MonopolyGameRef, MonopolyGameProps>((prop, ref) 
                                                 ) : (
                                                     <></>
                                                 )}
-                                            </table>
+                                            </tbody></table>
                                         </div>
                                     </div>
                                     <div className="flexchild"></div>

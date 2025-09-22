@@ -167,41 +167,48 @@ export default function Home() {
             }
 
             botServer(async (server) => {
-                SetDisabled(true);
-                const socket = await io(TranslateCode(server.code));
-                for (const x of bots) {
-                    runBot(TranslateCode(server.code), x);
-                }
-                socket.on("state", (args: number) => {
-                    switch (args) {
-                        case 0:
-                            SetSocket(socket);
-                            SetSignedIn(true);
-                            SetServer(server);
-                            SetDisabled(false);
-
-                            break;
-                        case 1:
-                            notifyRef.current?.message("the game has already begun", "error", 2, () => {
-                                SetDisabled(false);
-                            });
-                            socket.disconnect();
-                            break;
-                        case 2:
-                            notifyRef.current?.message("too many players on the server", "error", 2, () => {
-                                SetDisabled(false);
-                            });
-                            socket.disconnect();
-                            break;
-                        default:
-                            notifyRef.current?.message("unkown error", "error", 2, () => {
-                                SetDisabled(false);
-                            });
-                            socket.disconnect();
-
-                            break;
+                try {
+                    SetDisabled(true);
+                    const serverId = TranslateCode(server.code);
+                    const socket = await io(serverId);
+                    for (const x of bots) {
+                        runBot(serverId, x);
                     }
-                });
+                    socket.on("state", (args: number) => {
+                        switch (args) {
+                            case 0:
+                                SetSocket(socket);
+                                SetSignedIn(true);
+                                SetServer(server);
+                                SetDisabled(false);
+                                break;
+                            case 1:
+                                notifyRef.current?.message("the game has already begun", "error", 2, () => {
+                                    SetDisabled(false);
+                                });
+                                socket.disconnect();
+                                break;
+                            case 2:
+                                notifyRef.current?.message("too many players on the server", "error", 2, () => {
+                                    SetDisabled(false);
+                                });
+                                socket.disconnect();
+                                break;
+                            default:
+                                notifyRef.current?.message("unknown error", "error", 2, () => {
+                                    SetDisabled(false);
+                                });
+                                socket.disconnect();
+                                break;
+                        }
+                    });
+                } catch (e) {
+                    console.error(e);
+                    notifyRef.current?.message("Could not start bots/server. Please try again.", "error", 2, () => {
+                        SetDisabled(false);
+                    });
+                    try { server.stop(); } catch {}
+                }
             });
         } catch {
             SetDisabled(false);
@@ -378,12 +385,12 @@ export default function Home() {
                             {server !== undefined ? (
                                 <>
                                     <p>server is already running, check the console.</p>
-                                    <table>
+                                    <table><tbody>
                                         <tr>
                                             <td>Code</td>
                                             <td style={{ userSelect: "all" }}>{server.code}</td>
                                         </tr>
-                                    </table>
+                                    </tbody></table>
                                     <center>
                                         {" "}
                                         <button
@@ -404,7 +411,7 @@ export default function Home() {
                             ) : (
                                 <>
                                     <p>all the servers logs will can be seen in the console</p>
-                                    <table>
+                                    <table><tbody>
                                         <tr>
                                             <td>PlayersCount</td>
                                             <td>
@@ -419,7 +426,7 @@ export default function Home() {
                                                 />
                                             </td>
                                         </tr>
-                                    </table>
+                                    </tbody></table>
                                     <center>
                                         {" "}
                                         <button
