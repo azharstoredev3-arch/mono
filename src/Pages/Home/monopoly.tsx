@@ -1576,7 +1576,7 @@ which is ${payment_ammount}
                     <div className="modes">
                         <main>
                             <h3>{selectedMode.Name}</h3>
-                            <table>
+                            <table><tbody>
                                 <tr>
                                     <td> Winning State:</td> <td>{selectedMode.WinningMode.toUpperCase()}</td>
                                 </tr>
@@ -1604,7 +1604,7 @@ which is ${payment_ammount}
                                             : JSON.stringify(selectedMode.turnTimer) + " Sec"}
                                     </td>
                                 </tr>
-                            </table>
+                            </tbody></table>
                         </main>
                         <div className="selecting-mde">
                             {MonopolyModes.map((v, k) => {
