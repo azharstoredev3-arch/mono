@@ -1,6 +1,6 @@
 import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
-import HouseIcon from "../../../public/h.png";
-import HotelIcon from "../../../public/ho.png";
+const HouseIcon = "/h.png";
+const HotelIcon = "/ho.png";
 import { translateGroup } from "./streetCard.tsx";
 import CardViewer from "./cardViewer.tsx";
 import monopolyJSON from "../../assets/monopoly.json";

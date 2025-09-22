@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
-import RollIcon from "../../../public/roll.png";
-import HouseIcon from "../../../public/h.png";
-import HotelIcon from "../../../public/ho.png";
+const RollIcon = "/roll.png";
+const HouseIcon = "/h.png";
+const HotelIcon = "/ho.png";
 import { Player } from "./../../assets/player.ts";
 import { Socket } from "../../assets/sockets.ts";
 import StreetCard, { StreetDisplayInfo, UtilitiesDisplayInfo, RailroadDisplayInfo, translateGroup } from "./streetCard.tsx";

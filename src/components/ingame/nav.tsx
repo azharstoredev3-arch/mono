@@ -1,10 +1,10 @@
-import PlayersIcon from "../../../public/players.png";
-import ChatIcon from "../../../public/chat.png";
-import NChatIcon from "../../../public/chat_new.png";
-import LeaveIcon from "../../../public/leave1.png";
-import PropretiesIcon from "../../../public/proprety.png";
-import SettingsIcon from "../../../public/settings.png";
-import MonopolyIcon from "../../../public/icon.png";
+const PlayersIcon = "/players.png";
+const ChatIcon = "/chat.png";
+const NChatIcon = "/chat_new.png";
+const LeaveIcon = "/leave1.png";
+const PropretiesIcon = "/proprety.png";
+const SettingsIcon = "/settings.png";
+const MonopolyIcon = "/icon.png";
 
 import { forwardRef, useState, useImperativeHandle, useEffect, useRef } from "react";
 import { Player } from "../../assets/player.ts";
