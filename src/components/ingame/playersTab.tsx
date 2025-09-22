@@ -66,7 +66,7 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
                 </h3>
                 {current !== undefined ? (
                     <>
-                        <table>
+                        <table><tbody>
                             <tr>
                                 <td>balance</td>
                                 <td>{current.balance}</td>
@@ -97,7 +97,7 @@ const playersTab = forwardRef<PlayersTabRef, PlayersTabProps>((props, ref) => {
                                 <td>is in jail</td>
                                 <td>{current.isInJail.toString()}</td>
                             </tr>
-                        </table>
+                        </tbody></table>
                         {current.properties.length === 0 ? (
                             <p></p>
                         ) : (
