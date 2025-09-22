@@ -22,7 +22,7 @@ theres `src/config.ts` file that is hidden (inside .gitignore file), that his st
 
 ```ts
 export default {
-	CODE_PREFIX: <string> // required,
+	CODE_PREFIX: <string> // required,nuxskaj
 	PEER_SERVER_HOST: <string?>, // optional
 	PEER_SERVER_PORT: <number?>, // optional, default 443
 	PEER_SECURE: <boolean?>, // optional, default false
